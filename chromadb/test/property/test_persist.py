@@ -77,7 +77,7 @@ def test_persist(
     api_1.reset()
     coll = api_1.create_collection(
         name=collection_strategy.name,
-        metadata=collection_strategy.metadata,
+        metadata=collection_strategy.metadata,  # type: ignore
         embedding_function=collection_strategy.embedding_function,
     )
 
@@ -108,7 +108,6 @@ def test_persist(
 
     coll = api_2.get_collection(
         name=collection_strategy.name,
-        embedding_function=collection_strategy.embedding_function,
     )
     invariants.count(coll, embeddings_strategy)
     invariants.metadatas_match(coll, embeddings_strategy)
@@ -138,7 +137,6 @@ def load_and_check(
 
         coll = api.get_collection(
             name=collection_name,
-            embedding_function=strategies.not_implemented_embedding_function(),
         )
         invariants.count(coll, record_set)
         invariants.metadatas_match(coll, record_set)
@@ -172,7 +170,7 @@ class PersistEmbeddingsStateMachineStates(EmbeddingStateMachineStates):
 
 class PersistEmbeddingsStateMachine(EmbeddingStateMachine):
     def __init__(self, api: ClientAPI, settings: Settings):
-        self.api = api
+        self.api = api  # type: ignore
         self.settings = settings
         self.last_persist_delay = 10
         self.api.reset()
@@ -185,7 +183,7 @@ class PersistEmbeddingsStateMachine(EmbeddingStateMachine):
         self.api.reset()
         self.collection = self.api.create_collection(
             name=collection.name,
-            metadata=collection.metadata,
+            metadata=collection.metadata,  # type: ignore
             embedding_function=collection.embedding_function,
         )
         self.embedding_function = collection.embedding_function
