@@ -244,15 +244,19 @@ class SegmentAPI(ServerAPI):
         self,
         name: Optional[str] = None,
         id: Optional[UUID] = None,
-        embedding_function: Optional[
-            EmbeddingFunction[Embeddable]
-        ] = ef.DefaultEmbeddingFunction(),  # type: ignore
+        embedding_function: Optional[EmbeddingFunction[Embeddable]] = None,
         data_loader: Optional[DataLoader[Loadable]] = None,
         tenant: str = DEFAULT_TENANT,
         database: str = DEFAULT_DATABASE,
     ) -> Collection:
         if id is None and name is None or (id is not None and name is not None):
             raise ValueError("Name or id must be specified, but not both")
+
+        if embedding_function is not None:
+            raise NotImplementedError(
+                "Embedding functions should no longer be passed to get_collection. Please see the documentation for more information: https://docs.trychroma.com"
+            )
+
         existing = self._sysdb.get_collections(
             id=id, name=name, tenant=tenant, database=database
         )
@@ -263,7 +267,7 @@ class SegmentAPI(ServerAPI):
                 id=existing[0]["id"],
                 name=existing[0]["name"],
                 metadata=existing[0]["metadata"],  # type: ignore
-                embedding_function=embedding_function,
+                embedding_function=None,
                 data_loader=data_loader,
                 tenant=existing[0]["tenant"],
                 database=existing[0]["database"],

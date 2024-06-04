@@ -222,15 +222,12 @@ class Client(SharedSystemClient, ClientAPI):
         self,
         name: str,
         id: Optional[UUID] = None,
-        embedding_function: Optional[
-            EmbeddingFunction[Embeddable]
-        ] = ef.DefaultEmbeddingFunction(),  # type: ignore
+        embedding_function: Optional[EmbeddingFunction[Embeddable]] = None,
         data_loader: Optional[DataLoader[Loadable]] = None,
     ) -> Collection:
         return self._server.get_collection(
             id=id,
             name=name,
-            embedding_function=embedding_function,
             data_loader=data_loader,
             tenant=self.tenant,
             database=self.database,
