@@ -6,7 +6,7 @@ import pytest
 import chromadb
 from chromadb.api.types import URI, DataLoader, Documents, IDs, Image, URIs
 from chromadb.api import ServerAPI
-from chromadb.test.ef.test_multimodal_ef import hashing_multimodal_ef
+from chromadb.test.property.strategies import hashing_multimodal_ef
 
 
 def encode_data(data: str) -> NDArray[np.uint8]:
